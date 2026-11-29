@@ -1,0 +1,1 @@
+import{t as e}from"./normalizeTerm-D0PhPkBU.js";function t(t,n,r){return{name:e(t),color:n,order:r}}export{t};
