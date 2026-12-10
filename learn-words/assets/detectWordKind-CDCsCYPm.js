@@ -1,0 +1,1 @@
+import{tt as e}from"./getDb-BUAYPOIc.js";import{t}from"./withoutPrefix-C45RIpbp.js";function n(e,t){return e.length===2&&t.has(e[1].toLowerCase())}function r(r,i=`en`){let a=e[i],o=t(r.trim().toLowerCase(),a.lexicalPrefix).split(/\s+/).filter(Boolean);return o.length<=1||n(o,a.verbParticles)?`word`:`phrase`}export{r as t};
