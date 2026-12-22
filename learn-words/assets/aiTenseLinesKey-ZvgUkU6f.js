@@ -1,0 +1,1 @@
+var e=`tenseAiSentences`;export{e as t};

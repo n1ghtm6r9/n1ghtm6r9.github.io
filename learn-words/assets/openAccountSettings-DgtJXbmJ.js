@@ -1,0 +1,1 @@
+import{B as e}from"./getDb-B2612cLV.js";function t(){let t=e.getState();t.setSettingsTab(`account`),t.setSettingsOpen(!0)}export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./labelColors-BAH7zJ8e.js";function t(t){return typeof t==`string`&&e.includes(t)}export{t};

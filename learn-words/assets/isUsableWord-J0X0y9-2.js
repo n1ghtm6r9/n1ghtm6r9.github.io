@@ -1,0 +1,1 @@
+function e(e){return typeof e.term==`string`&&typeof e.translation==`string`}export{e as t};

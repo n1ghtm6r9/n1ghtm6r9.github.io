@@ -1,0 +1,1 @@
+function e(){return window.LearnWordsAndroid??null}function t(){return e()!==null}export{e as n,t};

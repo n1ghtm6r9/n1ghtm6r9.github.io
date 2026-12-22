@@ -1,0 +1,1 @@
+import{A as e}from"./index--BwkVUUT.js";function t(t,n){return new Date(t).toLocaleDateString(e[n],{dateStyle:`medium`})}export{t};
