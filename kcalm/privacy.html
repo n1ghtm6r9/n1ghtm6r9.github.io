@@ -83,7 +83,7 @@
     <main>
       <article lang="en">
         <h1>kcalm privacy policy</h1>
-        <p class="updated">Updated December 17, 2026</p>
+        <p class="updated">Updated December 22, 2026</p>
         <p>
           kcalm is a calorie diary that runs as a Telegram Mini App at
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. This page explains what it stores and
@@ -92,13 +92,17 @@
 
         <h2>What kcalm stores</h2>
         <ul>
-          <li>Your Telegram account ID and name, to sign you in.</li>
+          <li>Your Telegram account ID, name and username, to sign you in and to let friends find a diary you open to them.</li>
           <li>Your diary: meals, calories and nutrients, goals, settings and the meal photos you add.</li>
           <li>Your region and the food you ask always to leave out, if you turn meal plans on.</li>
           <li>
             Calories burned per day, if you connect a source: the iPhone Shortcut (Apple Health) or a fitness account
             such as Google Health.
           </li>
+          <li>Body readings such as weight and body fat, if you connect a Xiaomi scale or type them in.</li>
+          <li>If you connect a Xiaomi scale, your Xiaomi account ID and sign-in token, stored encrypted. You sign in on Xiaomi’s own page, so kcalm never sees your password.</li>
+          <li>The friends’ diaries you add, with the names you give them.</li>
+          <li>The API key of your own AI service, if you add one, stored encrypted.</li>
         </ul>
 
         <h2>Google user data</h2>
@@ -127,6 +131,10 @@
           or the provider you choose in settings with your own key. When you ask for a meal plan, your wishes go to the
           same model.
         </p>
+        <p>
+          When you dictate, the recording goes to Cloudflare Workers AI to be turned into text and kcalm does not keep it. In
+          some browsers the browser’s own speech recognition does this instead.
+        </p>
 
         <h2>Where data lives</h2>
         <p>
@@ -136,7 +144,7 @@
 
         <h2>Your choices</h2>
         <ul>
-          <li>Disconnect any calorie source in settings at any time.</li>
+          <li>Disconnect any calorie source or the scale in settings at any time.</li>
           <li>Delete meals and photos in the app.</li>
           <li>
             To delete everything kcalm holds about you, write to
@@ -150,7 +158,7 @@
 
       <article lang="ru">
         <h1>Политика конфиденциальности kcalm</h1>
-        <p class="updated">Обновлено 17 декабря 2026</p>
+        <p class="updated">Обновлено 22 декабря 2026</p>
         <p>
           kcalm — дневник калорий, Telegram Mini App по адресу
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. Здесь написано, что он хранит и
@@ -159,13 +167,17 @@
 
         <h2>Что хранит kcalm</h2>
         <ul>
-          <li>ID и имя вашего аккаунта Telegram — чтобы вас узнавать.</li>
+          <li>ID, имя и ник вашего аккаунта Telegram — чтобы вас узнавать и чтобы друзья могли найти дневник, который вы им открыли.</li>
           <li>Дневник: приёмы пищи, калории и БЖУ, цели, настройки и фото еды, которые вы добавили.</li>
           <li>Ваш регион и продукты, которые вы просите никогда не предлагать, если вы включили рационы.</li>
           <li>
             Сожжённые за день калории, если вы подключили источник: быструю команду iPhone (Apple Health) или фитнес-аккаунт,
             например Google Health.
           </li>
+          <li>Замеры тела, например вес и долю жира, если вы подключили весы Xiaomi или ввели замеры сами.</li>
+          <li>Если вы подключили весы Xiaomi — ID аккаунта Xiaomi и токен входа, в зашифрованном виде. Вход проходит на странице самой Xiaomi, пароль kcalm не видит.</li>
+          <li>Дневники друзей, которые вы добавили, и имена, которые вы им дали.</li>
+          <li>Ключ API вашего сервиса ИИ, если вы его добавили, — в зашифрованном виде.</li>
         </ul>
 
         <h2>Данные Google</h2>
@@ -194,6 +206,10 @@
           провайдеру, которого вы выбрали в настройках со своим ключом. Когда вы просите составить рацион, туда же уходят
           ваши пожелания.
         </p>
+        <p>
+          Когда вы диктуете, запись уходит в Cloudflare Workers AI, чтобы превратиться в текст; kcalm её не сохраняет. В
+          некоторых браузерах это делает собственное распознавание речи браузера.
+        </p>
 
         <h2>Где лежат данные</h2>
         <p>
@@ -203,7 +219,7 @@
 
         <h2>Что вы можете сделать</h2>
         <ul>
-          <li>Отключить любой источник калорий в настройках в любой момент.</li>
+          <li>Отключить любой источник калорий или весы в настройках в любой момент.</li>
           <li>Удалить приёмы пищи и фото в приложении.</li>
           <li>
             Чтобы удалить всё, что kcalm о вас хранит, напишите на
