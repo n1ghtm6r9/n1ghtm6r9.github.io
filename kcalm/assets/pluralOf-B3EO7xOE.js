@@ -1,0 +1,1 @@
+function e(e,t,n){return n[new Intl.PluralRules(e).select(Number(t))]??n.other}export{e as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./demoDishes-DxgVGj59.js";async function t(t){let n=t.slice(t.lastIndexOf(`:`)+1),r=n in e?e[n].photo:void 0;if(!r)throw Error(`No demo photo for ${t}`);let i=await fetch(`/kcalm/demo/${r}.jpg`);if(!i.ok)throw Error(`Demo photo ${r} answered ${i.status}`);return i.blob()}export{t as fetchDemoPhoto};

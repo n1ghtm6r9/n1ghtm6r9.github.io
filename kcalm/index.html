@@ -2,6 +2,76 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <script>
+(({ reloadKey, failureEvent, texts, preloads, telegramPreloads }) => {
+  const storedLanguage = () => {
+    try {
+      return localStorage.getItem('language');
+    } catch {
+      return null;
+    }
+  };
+  const inTelegram = location.hash.includes('tgWebAppPlatform');
+  const chosen = [new URLSearchParams(location.search).get('lang'), storedLanguage()].find((language) => Object.hasOwn(texts, language ?? ''));
+  const language = chosen ?? 'ru';
+  const preload = (files) => {
+    for (const href of files) {
+      const link = document.createElement('link');
+      link.rel = 'modulepreload';
+      link.crossOrigin = '';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+  };
+  if (inTelegram) preload(telegramPreloads);
+  if (chosen || !inTelegram) preload(preloads[language] ?? []);
+
+  const reloadOnce = () => {
+    try {
+      if (!navigator.onLine || sessionStorage.getItem(reloadKey)) return false;
+      sessionStorage.setItem(reloadKey, '1');
+    } catch {
+      return false;
+    }
+    location.reload();
+    return true;
+  };
+  const show = () => {
+    const root = document.getElementById('root');
+    if (!root) {
+      document.addEventListener('DOMContentLoaded', show, { once: true });
+      return;
+    }
+    const box = document.createElement('div');
+    box.style.cssText = 'display:flex;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:system-ui,sans-serif';
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.textContent = texts[language].message;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = texts[language].retry;
+    button.style.cssText = 'min-height:44px;padding:0 24px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer';
+    button.addEventListener('click', () => location.reload());
+    box.append(message, button);
+    document.documentElement.style.colorScheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    root.replaceChildren(box);
+  };
+  let failed = false;
+  const fail = () => {
+    if (failed) return;
+    failed = true;
+    if (!reloadOnce()) show();
+  };
+  window.addEventListener(
+    'error',
+    (event) => {
+      if (event.target instanceof HTMLScriptElement && event.target.type === 'module') fail();
+    },
+    true,
+  );
+  window.addEventListener(failureEvent, fail);
+})({"reloadKey":"kcalm.reloaded","failureEvent":"kcalm:boot-failed","texts":{"ru":{"message":"Не получилось загрузить приложение. Проверьте интернет.","retry":"Повторить"},"uk":{"message":"Не вдалося завантажити застосунок. Перевірте інтернет.","retry":"Повторити"},"en":{"message":"The app could not be loaded. Check your internet connection.","retry":"Try again"}},"preloads":{"ru":["/kcalm/assets/russianTranslations-CI3auACu.js","/kcalm/assets/pluralOf-B3EO7xOE.js"],"uk":["/kcalm/assets/ukrainianTranslations-CnMsquJV.js","/kcalm/assets/pluralOf-B3EO7xOE.js"],"en":["/kcalm/assets/englishTranslations-BRCebhGI.js","/kcalm/assets/pluralOf-B3EO7xOE.js"]},"telegramPreloads":["/kcalm/assets/dist-CyPbc6pk.js"]});
+</script>
     <link rel="icon" type="image/svg+xml" href="/kcalm/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#edf3ef" />
@@ -22,8 +92,9 @@
         document.documentElement.dataset.look = localStorage.getItem('look') === '2d' ? '2d' : '3d';
       } catch {}
     </script>
-    <script type="module" crossorigin src="/kcalm/assets/index-Bl-3QTEe.js"></script>
-    <link rel="stylesheet" crossorigin href="/kcalm/assets/index-23cziT8O.css">
+    <script type="module" crossorigin src="/kcalm/assets/index-2z3MZIiJ.js"></script>
+    <link rel="modulepreload" crossorigin href="/kcalm/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="/kcalm/assets/index-c3zogRC7.css">
   </head>
   <body>
     <div id="root"></div>
