@@ -83,7 +83,7 @@
     <main>
       <article lang="en">
         <h1>kcalm privacy policy</h1>
-        <p class="updated">Updated December 22, 2026</p>
+        <p class="updated">Updated December 23, 2026</p>
         <p>
           kcalm is a calorie diary that runs as a Telegram Mini App at
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. This page explains what it stores and
@@ -92,28 +92,53 @@
 
         <h2>What kcalm stores</h2>
         <ul>
-          <li>Your Telegram account ID, name and username, to sign you in and to let friends find a diary you open to them.</li>
+          <li>Your Telegram account ID, name and username, to sign you in and, if you turn sharing on, to show your diary to others.</li>
           <li>Your diary: meals, calories and nutrients, goals, settings and the meal photos you add.</li>
-          <li>Your region and the food you ask always to leave out, if you turn meal plans on.</li>
+          <li>If you use the calorie calculator: your sex, age, height, weight, activity level and weight goal.</li>
           <li>
-            Calories burned per day, if you connect a source: the iPhone Shortcut (Apple Health) or a fitness account
-            such as Google Health.
+            Your region and what you ask to be applied to every meal plan (for example, food you never eat), if you turn
+            meal plans on. That text is kept when you turn meal plans off; to remove it, clear it first.
+          </li>
+          <li>
+            Calories burned per day, if you type them in or connect a source: the iPhone Shortcut (Apple Health) or a
+            fitness account, Fitbit (through Google Health) or WHOOP. From such an account kcalm keeps only the calories
+            burned per day, and it stores the access tokens encrypted.
           </li>
           <li>Body readings such as weight and body fat, if you connect a Xiaomi scale or type them in.</li>
-          <li>If you connect a Xiaomi scale, your Xiaomi account ID and sign-in token, stored encrypted. You sign in on Xiaomi’s own page, so kcalm never sees your password.</li>
+          <li>
+            If you connect a Xiaomi scale, your Xiaomi account ID, a sign-in token and a device ID made for kcalm, stored
+            encrypted. You sign in on Xiaomi’s own page, so kcalm never sees your password. The token opens your Xiaomi
+            account; kcalm uses it only to read your weigh-ins (including heart rate, if the scale measures it) and, if
+            Mi Fitness has none, your Xiaomi Home device list to find the scale. While searching it asks Xiaomi’s regional
+            servers, one of which is in China.
+          </li>
           <li>The friends’ diaries you add, with the names you give them.</li>
-          <li>The API key of your own AI service, if you add one, stored encrypted.</li>
+          <li>
+            The API key of your own AI service, if you add one, stored encrypted, plus its last four characters, the
+            service, model and address. “Delete key” in settings erases the key.
+          </li>
         </ul>
+
+        <h2>On your device</h2>
+        <p>
+          The app keeps a copy of your diary, meal photos and body readings in your browser’s storage (inside Telegram
+          too), together with your settings. kcalm also works in an ordinary browser: signing in there through the bot
+          leaves a sign-in token on the device that is valid for a year. Without signing in, your diary stays on the
+          device only; once you sign in, it is uploaded to your account. Signing out removes the diary from that device,
+          not from the server.
+        </p>
 
         <h2>Google user data</h2>
         <p>
-          When you connect Google, kcalm asks for read-only access to your Google Health activity and fitness data. It
-          uses that access only to read your total calories burned per day and to show them next to the calories you ate.
-          kcalm does not read steps, heart rate, sleep or anything else.
+          When you connect Google (the Fitbit button), kcalm asks for read-only access to your Google Health activity and
+          fitness data. It uses that access only to read your total calories burned per day and to show them next to the
+          calories you ate. kcalm does not read steps, heart rate, sleep or anything else.
         </p>
         <p>
-          kcalm does not sell Google user data, does not use it for advertising and does not transfer it to anyone. No
-          person reads it unless you ask for help with your account or the law requires it. It is never sent to AI models.
+          kcalm does not sell Google user data and does not use it for advertising. It passes it to no one except the
+          companies whose servers kcalm runs on (Cloudflare and Turso) and the people you let view your diary, who see the
+          calories burned per day. No person reads it unless you ask for help with your account or the law requires it.
+          It is never sent to AI models.
         </p>
         <p>
           kcalm's use and transfer of information received from Google APIs adheres to the
@@ -121,38 +146,70 @@
           including the Limited Use requirements.
         </p>
         <p>
-          The access tokens are stored encrypted on the server. When you disconnect, kcalm revokes the access at Google
-          and deletes the tokens.
+          The access tokens are stored encrypted on the server. When you disconnect, kcalm deletes the tokens and asks
+          Google to revoke the access. If Google cannot be reached at that moment, you can remove the access yourself at
+          <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Calories already
+          received stay in your diary.
         </p>
 
         <h2>Photos and AI</h2>
         <p>
-          To estimate calories, kcalm sends a meal photo or description to an AI model: Cloudflare Workers AI by default,
-          or the provider you choose in settings with your own key. When you ask for a meal plan, your wishes go to the
-          same model.
+          To estimate calories, kcalm sends your meal photo and description to an AI model: Cloudflare Workers AI by
+          default, or the service you choose in settings with your own key (Claude by Anthropic, ChatGPT by OpenAI,
+          DeepSeek, or another address you enter). That service handles the data under its own terms and may process it
+          outside the EU. Any text or voice you send the bot, other than a command, is read as a meal description. When
+          you correct a dish, the saved photo, your note and the previous estimate are sent again.
+        </p>
+        <p>
+          When you ask for a meal plan and kcalm cannot work out your wishes on its own, or you ask to change a plan,
+          your wishes (including the ones applied every time), the dates and the current plan go to the same model
+          together with a list of dishes.
         </p>
         <p>
           When you dictate or send the bot a voice message, the recording goes to Cloudflare Workers AI to be turned into
-          text and kcalm does not keep it. In
-          some browsers the browser’s own speech recognition does this instead.
+          text, and kcalm does not keep the recording. The text is treated like typed text: it goes to your AI model and
+          is saved with the meal. Outside Telegram, some browsers use their own speech recognition instead, which may
+          send the audio to the browser’s maker.
+        </p>
+
+        <h2>Who can see your diary</h2>
+        <p>
+          Other people see your diary only if you turn on “Let friends view my diary”. Then anyone signed in to kcalm who
+          knows or guesses your Telegram ID or username can open it, not only your friends. They see your meals with
+          photos, calories burned, your calorie target and macro split, your name and username; they do not see your
+          weight or body readings. You can turn this off at any time; people who added you keep your Telegram ID and the
+          name they gave you.
         </p>
 
         <h2>Where data lives</h2>
         <p>
           The server runs on Cloudflare Workers. The database is on Turso in the EU and photos are on Backblaze B2 in the
-          EU. Other people see your diary only if you share it yourself.
+          EU. The app’s pages come from GitHub Pages, so GitHub sees the IP address you open them from. Cloudflare keeps
+          technical server logs for up to seven days; they may contain your Telegram ID or part of an error message.
+        </p>
+        <p>
+          What you send the bot (text, photos, voice messages) passes through Telegram and stays in your chat until you
+          delete it there; the bot’s replies repeat dish names and the words it heard. kcalm also keeps your chat language
+          and the number of the bot’s menu message.
         </p>
 
         <h2>Your choices</h2>
         <ul>
-          <li>Disconnect any calorie source or the scale in settings at any time.</li>
           <li>
-            Delete meals and photos in the app or in the chat with the bot. A meal deleted in the chat is kept for up to 24
-            hours so that you can bring it back.
+            Disconnect any calorie source or the scale in settings at any time. kcalm erases its tokens and nothing new
+            arrives; what has already arrived stays in your diary. While a source is connected, kcalm reads it in the
+            background, even when the app is closed.
+          </li>
+          <li>
+            Delete meals in the app or in the chat with the bot; a meal’s photo is removed from the photo storage with it.
+            A meal deleted in the chat is kept for up to 24 hours so that you can bring it back. Your messages to the bot
+            stay in the Telegram chat until you delete them there.
           </li>
           <li>
             To delete everything kcalm holds about you, write to
-            <a href="mailto:kcalm.tracker@gmail.com">kcalm.tracker@gmail.com</a>. It is erased within 30 days.
+            <a href="mailto:kcalm.tracker@gmail.com">kcalm.tracker@gmail.com</a>. It is erased from the database and
+            photo storage within 30 days. Messages in your Telegram chat you delete yourself; server logs and backups
+            expire on their own.
           </li>
         </ul>
 
@@ -162,7 +219,7 @@
 
       <article lang="ru">
         <h1>Политика конфиденциальности kcalm</h1>
-        <p class="updated">Обновлено 22 декабря 2026</p>
+        <p class="updated">Обновлено 23 декабря 2026</p>
         <p>
           kcalm — дневник калорий, Telegram Mini App по адресу
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. Здесь написано, что он хранит и
@@ -171,28 +228,52 @@
 
         <h2>Что хранит kcalm</h2>
         <ul>
-          <li>ID, имя и ник вашего аккаунта Telegram — чтобы вас узнавать и чтобы друзья могли найти дневник, который вы им открыли.</li>
+          <li>ID, имя и ник вашего аккаунта Telegram — чтобы вас узнавать и, если вы открыли доступ к дневнику, показывать его другим.</li>
           <li>Дневник: приёмы пищи, калории и БЖУ, цели, настройки и фото еды, которые вы добавили.</li>
-          <li>Ваш регион и продукты, которые вы просите никогда не предлагать, если вы включили рационы.</li>
+          <li>Если вы пользовались калькулятором нормы — пол, возраст, рост, вес, уровень активности и цель по весу.</li>
           <li>
-            Сожжённые за день калории, если вы подключили источник: быструю команду iPhone (Apple Health) или фитнес-аккаунт,
-            например Google Health.
+            Ваш регион и то, что вы просите учитывать в каждом рационе (например, чего вы не едите), если вы включили
+            рационы. При выключении рационов этот текст сохраняется: чтобы убрать, сначала сотрите его.
+          </li>
+          <li>
+            Сожжённые за день калории, если вы ввели их сами или подключили источник: быструю команду iPhone (Apple
+            Health) или фитнес-аккаунт — Fitbit (через Google Health) или WHOOP. Из такого аккаунта kcalm сохраняет только
+            сожжённые за день калории, а токены доступа хранит зашифрованными.
           </li>
           <li>Замеры тела, например вес и долю жира, если вы подключили весы Xiaomi или ввели замеры сами.</li>
-          <li>Если вы подключили весы Xiaomi — ID аккаунта Xiaomi и токен входа, в зашифрованном виде. Вход проходит на странице самой Xiaomi, пароль kcalm не видит.</li>
+          <li>
+            Если вы подключили весы Xiaomi — ID аккаунта Xiaomi, токен входа и созданный для kcalm идентификатор
+            устройства, в зашифрованном виде. Вход проходит на странице самой Xiaomi, пароль kcalm не видит. Токен
+            открывает ваш аккаунт Xiaomi; kcalm использует его только чтобы читать взвешивания (в том числе пульс, если
+            весы его измеряют), а если в Mi Fitness их нет — список устройств Xiaomi Home, чтобы найти весы. При поиске
+            он обращается к региональным серверам Xiaomi, один из них — в Китае.
+          </li>
           <li>Дневники друзей, которые вы добавили, и имена, которые вы им дали.</li>
-          <li>Ключ API вашего сервиса ИИ, если вы его добавили, — в зашифрованном виде.</li>
+          <li>
+            Ключ API вашего сервиса ИИ, если вы его добавили, — в зашифрованном виде, а ещё последние четыре его символа,
+            сервис, модель и адрес. Кнопка «Удалить ключ» в настройках стирает ключ.
+          </li>
         </ul>
+
+        <h2>На вашем устройстве</h2>
+        <p>
+          Приложение хранит копию дневника, фото еды и замеров тела в памяти браузера (и внутри Telegram тоже), вместе с
+          настройками. kcalm работает и в обычном браузере: вход там через бота оставляет на устройстве токен входа,
+          который действует год. Без входа дневник остаётся только на устройстве; после входа он загружается в ваш
+          аккаунт. Выход удаляет дневник с этого устройства, но не с сервера.
+        </p>
 
         <h2>Данные Google</h2>
         <p>
-          При подключении Google kcalm просит доступ только на чтение к данным активности и фитнеса Google Health и берёт
-          оттуда только сожжённые за день калории, чтобы показать их рядом со съеденными. Шаги, пульс, сон и другое kcalm
-          не читает.
+          При подключении Google (кнопка Fitbit) kcalm просит доступ только на чтение к данным активности и фитнеса Google
+          Health и берёт оттуда только сожжённые за день калории, чтобы показать их рядом со съеденными. Шаги, пульс, сон
+          и другое kcalm не читает.
         </p>
         <p>
-          kcalm не продаёт данные Google, не использует их для рекламы и никому их не передаёт. Люди их не читают, кроме
-          случаев, когда вы сами просите помочь с аккаунтом или этого требует закон. В модели ИИ они не отправляются.
+          kcalm не продаёт данные Google и не использует их для рекламы. Он не передаёт их никому, кроме компаний, на
+          чьих серверах работает (Cloudflare и Turso), и тех, кому вы открыли дневник: они видят сожжённые за день
+          калории. Люди их не читают, кроме случаев, когда вы сами просите помочь с аккаунтом или этого требует закон. В
+          модели ИИ они не отправляются.
         </p>
         <p>
           Использование и передача данных, полученных через API Google, соответствуют
@@ -200,37 +281,69 @@
           включая требования Limited Use.
         </p>
         <p>
-          Токены доступа хранятся на сервере в зашифрованном виде. При отключении kcalm отзывает доступ в Google и удаляет
-          токены.
+          Токены доступа хранятся на сервере в зашифрованном виде. При отключении kcalm удаляет токены и просит Google
+          отозвать доступ. Если Google в этот момент недоступен, доступ можно убрать самому на
+          <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Уже полученные калории
+          остаются в дневнике.
         </p>
 
         <h2>Фото и ИИ</h2>
         <p>
-          Чтобы оценить калории, kcalm отправляет фото или описание еды модели ИИ: по умолчанию Cloudflare Workers AI или
-          провайдеру, которого вы выбрали в настройках со своим ключом. Когда вы просите составить рацион, туда же уходят
-          ваши пожелания.
+          Чтобы оценить калории, kcalm отправляет фото и описание еды модели ИИ: по умолчанию Cloudflare Workers AI или
+          сервису, который вы выбрали в настройках со своим ключом (Claude от Anthropic, ChatGPT от OpenAI, DeepSeek или
+          другой адрес, который вы указали). Этот сервис обращается с данными по своим правилам и может обрабатывать их
+          за пределами ЕС. Любой текст или голосовое боту, кроме команд, читается как описание еды. Когда вы исправляете
+          блюдо, сохранённые фото, ваша подпись и прежняя оценка отправляются ещё раз.
         </p>
         <p>
-          Когда вы диктуете или отправляете боту голосовое, запись уходит в Cloudflare Workers AI, чтобы превратиться в текст; kcalm её не сохраняет. В
-          некоторых браузерах это делает собственное распознавание речи браузера.
+          Когда вы просите составить рацион и kcalm не может сам разобрать пожелания или вы просите изменить рацион, туда
+          же уходят ваши пожелания (в том числе постоянные), даты и текущий рацион вместе со списком блюд.
+        </p>
+        <p>
+          Когда вы диктуете или отправляете боту голосовое, запись уходит в Cloudflare Workers AI, чтобы превратиться в
+          текст; саму запись kcalm не сохраняет. С текстом он поступает как с набранным: отправляет вашей модели ИИ и
+          сохраняет вместе с приёмом пищи. Вне Telegram некоторые браузеры распознают речь сами и могут отправлять запись
+          своему разработчику.
+        </p>
+
+        <h2>Кто видит ваш дневник</h2>
+        <p>
+          Другие люди видят ваш дневник, только если вы включили «Разрешить просмотр моего дневника». Тогда его может
+          открыть любой, кто вошёл в kcalm и знает или угадал ваш Telegram ID или ник, — не только ваши друзья. Они видят
+          приёмы пищи с фото, расход калорий, вашу цель по калориям и доли БЖУ, имя и ник; вес и замеры тела не видят.
+          Доступ можно выключить в любой момент; у тех, кто добавил вас в список, останутся ваш Telegram ID и имя,
+          которое они вам дали.
         </p>
 
         <h2>Где лежат данные</h2>
         <p>
-          Сервер работает на Cloudflare Workers, база — на Turso в ЕС, фото — в Backblaze B2 в ЕС. Другие люди видят ваш
-          дневник, только если вы сами им поделились.
+          Сервер работает на Cloudflare Workers, база — на Turso в ЕС, фото — в Backblaze B2 в ЕС. Страницы приложения
+          отдаёт GitHub Pages, поэтому GitHub видит IP-адрес, с которого вы их открываете. Cloudflare хранит технические
+          журналы сервера до семи дней; в них могут быть ваш Telegram ID или часть сообщения об ошибке.
+        </p>
+        <p>
+          То, что вы отправляете боту (текст, фото, голосовые), проходит через Telegram и остаётся в вашей переписке,
+          пока вы не удалите это там; в ответах бот повторяет названия блюд и распознанные слова. Ещё kcalm хранит язык
+          чата и номер сообщения с меню бота.
         </p>
 
         <h2>Что вы можете сделать</h2>
         <ul>
-          <li>Отключить любой источник калорий или весы в настройках в любой момент.</li>
           <li>
-            Удалить приёмы пищи и фото в приложении или в чате с ботом. Запись, удалённая в чате, хранится ещё до 24 часов,
-            чтобы её можно было вернуть.
+            Отключить любой источник калорий или весы в настройках в любой момент. kcalm стирает свои токены, и новые
+            данные не приходят; то, что уже пришло, остаётся в дневнике. Пока источник подключён, kcalm читает его в
+            фоне, даже когда приложение закрыто.
+          </li>
+          <li>
+            Удалить приёмы пищи в приложении или в чате с ботом; фото удаляется из хранилища вместе с приёмом. Запись,
+            удалённая в чате, хранится ещё до 24 часов, чтобы её можно было вернуть. Сообщения боту остаются в переписке
+            Telegram, пока вы не удалите их там.
           </li>
           <li>
             Чтобы удалить всё, что kcalm о вас хранит, напишите на
-            <a href="mailto:kcalm.tracker@gmail.com">kcalm.tracker@gmail.com</a>. Данные будут стёрты в течение 30 дней.
+            <a href="mailto:kcalm.tracker@gmail.com">kcalm.tracker@gmail.com</a>. Данные будут стёрты из базы и хранилища
+            фото в течение 30 дней. Сообщения в переписке Telegram вы удаляете сами; журналы сервера и резервные копии
+            стираются сами по истечении срока.
           </li>
         </ul>
 
