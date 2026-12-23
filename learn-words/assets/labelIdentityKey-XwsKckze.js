@@ -1,0 +1,1 @@
+import{n as e}from"./formAlert-DAtPpT2n.js";function t(t){return e(t).toLocaleLowerCase()}export{t};

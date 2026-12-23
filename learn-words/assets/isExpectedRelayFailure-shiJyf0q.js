@@ -1,0 +1,1 @@
+import{i as e,t}from"./isConnectionFailure-8mCvKwNK.js";function n(n){return n instanceof e||t(n)}export{n as t};

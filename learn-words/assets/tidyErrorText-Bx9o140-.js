@@ -1,0 +1,1 @@
+import{i as e}from"./isConnectionFailure-8mCvKwNK.js";import{t}from"./aiRequestErrorText-Bfe6hVjW.js";function n(n,r){if(n instanceof e){if(n.code===`quota`)return r.tidyQuota;if(n.code===`key`)return r.tidyKeyRejected;if(n.code===`limit`)return r.tidyLimit}return t(n,r)}export{n as t};

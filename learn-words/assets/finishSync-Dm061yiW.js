@@ -1,0 +1,1 @@
+import{t as e}from"./syncScheduler-Bq7eReTI.js";import{t}from"./useSyncStore-DltAWK2i.js";var n=4e3;async function r(){if(!t.getState().session)return;let r,i=new Promise(e=>{r=setTimeout(e,n)});try{await Promise.race([e.syncNow(),i])}finally{clearTimeout(r)}}export{r as t};

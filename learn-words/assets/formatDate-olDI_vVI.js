@@ -1,0 +1,1 @@
+import{j as e}from"./index-LEM22Tui.js";function t(t,n){return new Date(t).toLocaleDateString(e[n],{dateStyle:`medium`})}export{t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CbXtAM7H.js";import{Ct as t,St as n,rn as r,wt as i}from"./getDb-KzD3nhgc.js";var a=e(r(),1);function o(){!t.current&&n();let[e]=(0,a.useState)(i.current);return e}export{o as t};
