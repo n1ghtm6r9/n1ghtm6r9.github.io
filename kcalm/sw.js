@@ -7,9 +7,13 @@
   const stored = new Set(shell.map(urlOf));
   const lookup = (request) => caches.match(request, { cacheName, ignoreVary: true });
 
+  const asksOnlyForStoredFiles = (page) => (page.match(/assets\/[\w.-]+\.(?:js|css)(?![\w-])/g) ?? []).every((file) => stored.has(urlOf(file)));
+
   const storeShell = async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll(shell.map((file) => new Request(file, { cache: file.startsWith('assets/') ? 'default' : 'reload' })));
+    const page = await lookup(index);
+    if (!asksOnlyForStoredFiles(await page.text())) throw new Error('the site does not serve the page of this release yet');
   };
 
   const dropOldShells = async () => {
@@ -52,4 +56,4 @@
     }
     if (stored.has(request.url)) event.respondWith(openFile(request));
   });
-})(["index.html","favicon.svg","manifest.webmanifest","assets/BodyChange-LjDFdwG3.js","assets/BodyScreen-Ck0QOzak.js","assets/CalendarScreen-BhXvXN9X.js","assets/CatalogScreen-D1MITOV2.js","assets/MacroCubesCanvas-B5Cj4Dt6.js","assets/MonthBlocksCanvas-DDZ3_Jvl.js","assets/PriceNotes-CGTkgMy7.js","assets/RationBody-DB_isHSq.js","assets/RingCanvas-B7Avb2BT.js","assets/SettingsPage-DA9Gmw83.js","assets/TrendWallCanvas-C_vPL8zX.js","assets/WeekBarsCanvas-DQ_JC4IQ.js","assets/dayTower-2bifWtLl.js","assets/demoDiaryOf-B83kBG12.js","assets/demoDishes-DxgVGj59.js","assets/dist-CyPbc6pk.js","assets/englishTranslations-BRCebhGI.js","assets/fetchDemoPhoto-37Xg0i_U.js","assets/fieldError-DLg_iWB8.js","assets/formatWeekTitle-BvmbgP54.js","assets/goalSheet-CY7mcTKa.js","assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2","assets/golos-text-latin-wght-normal-BS5oQT7X.woff2","assets/index-DhdSQrJg.js","assets/index-DkLSGKzH.css","assets/monthDays-C5eKEuwd.js","assets/pluralOf-B3EO7xOE.js","assets/refusedDishIds-zu10EFwV.js","assets/rolldown-runtime-BLXQ4ufn.js","assets/russianTranslations-CI3auACu.js","assets/segmentedControl-B-gQjzwz.js","assets/startDemo-ClwbiZz-.js","assets/translateDemo-BJ1LJiGL.js","assets/ukrainianTranslations-CnMsquJV.js","assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2","assets/unbounded-latin-wght-normal-D5afBTBx.woff2","assets/useBlockPalette-DOxf9W83.js","assets/useRegions-DTU0_6aG.js"], "kcalm-shell-a269248f6c94bb6c");
+})(["index.html","favicon.svg","manifest.webmanifest","assets/BodyChange-D_lNVglP.js","assets/BodyScreen-D7M6WnHc.js","assets/CalendarScreen-DjuR2Kyq.js","assets/CatalogScreen-CQrm2xGG.js","assets/MacroCubesCanvas-O7d2fG2Q.js","assets/MonthBlocksCanvas-grboD8Fs.js","assets/PriceNotes-DVswwezb.js","assets/RationBody-BHM8sYbV.js","assets/RingCanvas-CQrHZBae.js","assets/SettingsPage-BJ9OjJyh.js","assets/TrendWallCanvas-CbMWuJXI.js","assets/WeekBarsCanvas-CV4FpJcl.js","assets/dayTower-fOznOltH.js","assets/demoDiaryOf-04mUe1x4.js","assets/demoDishes-DxgVGj59.js","assets/dist-CyPbc6pk.js","assets/englishTranslations-BRCebhGI.js","assets/fetchDemoPhoto-37Xg0i_U.js","assets/fieldError-BFj7KlMG.js","assets/formatWeekTitle-CjY05C10.js","assets/goalSheet-pYCZNeOp.js","assets/golos-text-cyrillic-wght-normal-mKek_fSS.woff2","assets/golos-text-latin-wght-normal-BS5oQT7X.woff2","assets/index-99Qg1sar.js","assets/index-DkLSGKzH.css","assets/monthDays-DTHr2Axj.js","assets/pluralOf-B3EO7xOE.js","assets/refusedDishIds-BXO57zc7.js","assets/rolldown-runtime-BLXQ4ufn.js","assets/russianTranslations-CI3auACu.js","assets/segmentedControl-HISxkLLg.js","assets/startDemo-BEBsrVK-.js","assets/translateDemo-CMtTdhwh.js","assets/ukrainianTranslations-CnMsquJV.js","assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2","assets/unbounded-latin-wght-normal-D5afBTBx.woff2","assets/useBlockPalette-CwwbFcF8.js","assets/useRegions-pYBT8oMh.js"], "kcalm-shell-e2b742831188e32c");

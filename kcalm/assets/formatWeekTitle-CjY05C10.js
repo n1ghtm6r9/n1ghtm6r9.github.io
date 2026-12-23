@@ -1,0 +1,1 @@
+import{Mn as e}from"./index-99Qg1sar.js";function t(t,n,r){let i=t.slice(0,7)===n.slice(0,7)?`long`:`short`;return new Intl.DateTimeFormat(r,{day:`numeric`,month:i}).formatRange(e(t),e(n))}export{t};
