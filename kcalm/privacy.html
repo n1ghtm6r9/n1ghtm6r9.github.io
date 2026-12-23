@@ -104,6 +104,13 @@
             fitness account, Fitbit (through Google Health) or WHOOP. From such an account kcalm keeps only the calories
             burned per day, and it stores the access tokens encrypted.
           </li>
+          <li>
+            While you connect such an account: your Telegram first name and username, kept with the sign-in, which works
+            for 30 minutes, and then, until you confirm the connection on kcalm’s page, kept with the access tokens, which
+            are encrypted, for up to 10 minutes (the next clean-up, at most 15 minutes later, erases what was not
+            confirmed). That page shows your first name and username to whoever signed in with your link, so that nobody
+            connects their account to your diary without knowing it.
+          </li>
           <li>Body readings such as weight and body fat, if you connect a Xiaomi scale or type them in.</li>
           <li>
             If you connect a Xiaomi scale, your Xiaomi account ID, a sign-in token and a device ID made for kcalm, stored
@@ -149,7 +156,8 @@
           The access tokens are stored encrypted on the server. When you disconnect, kcalm deletes the tokens and asks
           Google to revoke the access. If Google cannot be reached at that moment, you can remove the access yourself at
           <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Calories already
-          received stay in your diary.
+          received stay in your diary. A Google sign-in that is never confirmed on kcalm’s page connects nothing: kcalm
+          drops its tokens without using them, and the access can be removed at the same address.
         </p>
 
         <h2>Photos and AI</h2>
@@ -251,6 +259,13 @@
             Health) или фитнес-аккаунт — Fitbit (через Google Health) или WHOOP. Из такого аккаунта kcalm сохраняет только
             сожжённые за день калории, а токены доступа хранит зашифрованными.
           </li>
+          <li>
+            Пока вы подключаете такой аккаунт — имя и ник в Telegram вместе с входом, который действует 30 минут, а затем,
+            пока подключение не подтверждено на странице kcalm, — вместе с токенами доступа, которые хранятся в
+            зашифрованном виде, не дольше 10 минут (неподтверждённое стирает ближайшая очистка, не позже чем ещё через
+            15 минут). Эта страница показывает ваше имя и ник тому, кто вошёл по вашей ссылке, чтобы никто не подключил
+            свой аккаунт к вашему дневнику, не зная этого.
+          </li>
           <li>Замеры тела, например вес и долю жира, если вы подключили весы Xiaomi или ввели замеры сами.</li>
           <li>
             Если вы подключили весы Xiaomi — ID аккаунта Xiaomi, токен входа и созданный для kcalm идентификатор
@@ -295,7 +310,8 @@
           Токены доступа хранятся на сервере в зашифрованном виде. При отключении kcalm удаляет токены и просит Google
           отозвать доступ. Если Google в этот момент недоступен, доступ можно убрать самому на
           <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Уже полученные калории
-          остаются в дневнике.
+          остаются в дневнике. Вход в Google, не подтверждённый на странице kcalm, ничего не подключает: его токены kcalm
+          стирает, не пользуясь ими, а доступ можно убрать по тому же адресу.
         </p>
 
         <h2>Фото и ИИ</h2>
