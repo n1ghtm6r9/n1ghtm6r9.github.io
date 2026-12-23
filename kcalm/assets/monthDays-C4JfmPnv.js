@@ -1,0 +1,1 @@
+import{Zi as e}from"./index-DWN6Uxaw.js";function t(t){let[n,r]=t.split(`-`).map(Number),i=new Date(n,r,0).getDate();return Array.from({length:i},(t,i)=>e(new Date(n,r-1,i+1)))}export{t};
