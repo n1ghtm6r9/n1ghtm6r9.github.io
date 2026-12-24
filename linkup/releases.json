@@ -1,6 +1,30 @@
 {
   "releases": [
     [
+      "assets/RoomScreen-DoWtgwTF.js",
+      "assets/TvApp-CH9q8RJk.js",
+      "assets/dist-Cq9JqOKJ.js",
+      "assets/hls-B0WuKLY1.js",
+      "assets/index-ANeUjP3d.css",
+      "assets/index-Bs7pD2Ag.js",
+      "assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2",
+      "assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2",
+      "assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2",
+      "assets/nunito-latin-wght-normal-BzFMHfZw.woff2",
+      "assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2",
+      "assets/onest-cyrillic-ext-wght-normal-DOFToQv1.woff2",
+      "assets/onest-cyrillic-wght-normal-DayYxulF.woff2",
+      "assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2",
+      "assets/onest-latin-wght-normal-Dun_Rd-l.woff2",
+      "assets/onest-math-wght-normal-Bl4ZGkZl.woff2",
+      "assets/onest-symbols-wght-normal-DxQzqQfC.woff2",
+      "assets/onest-vietnamese-wght-normal-BBxOatbv.woff2",
+      "assets/preload-helper-CctGQWCt.js",
+      "assets/rolldown-runtime-WkwZ5CU-.js",
+      "assets/tick.worker-JtrEGUyB.js",
+      "assets/useRoomCore-CEDkn66N.js"
+    ],
+    [
       "assets/RoomScreen-CIAoxi8_.js",
       "assets/TvApp-C9F7xT10.js",
       "assets/dist-Cq9JqOKJ.js",
@@ -47,25 +71,6 @@
       "assets/rolldown-runtime-WkwZ5CU-.js",
       "assets/tick.worker-JtrEGUyB.js",
       "assets/useRoomCore-CKecGOwc.js"
-    ],
-    [
-      "assets/dist-B4WRp0pC.js",
-      "assets/hls-B0WuKLY1.js",
-      "assets/index-Bb3DCcCA.js",
-      "assets/index-Cz7jvvUn.css",
-      "assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2",
-      "assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2",
-      "assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2",
-      "assets/nunito-latin-wght-normal-BzFMHfZw.woff2",
-      "assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2",
-      "assets/onest-cyrillic-ext-wght-normal-DOFToQv1.woff2",
-      "assets/onest-cyrillic-wght-normal-DayYxulF.woff2",
-      "assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2",
-      "assets/onest-latin-wght-normal-Dun_Rd-l.woff2",
-      "assets/onest-math-wght-normal-Bl4ZGkZl.woff2",
-      "assets/onest-symbols-wght-normal-DxQzqQfC.woff2",
-      "assets/onest-vietnamese-wght-normal-BBxOatbv.woff2",
-      "assets/tick.worker-JtrEGUyB.js"
     ]
   ]
 }
