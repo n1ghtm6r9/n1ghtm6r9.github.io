@@ -194,14 +194,15 @@
         </p>
         <p>
           “My nutritionist” connects Claude, the assistant of Anthropic, to your diary, and only after you add the
-          connector in your own Claude account and confirm it in the Telegram bot. While it is connected, Claude can read
-          your meals with calories and macros, your goals and profile, weight and body readings, calories burned, meal
-          plan and food wishes, and can add, change and delete meals and change your goals, weight, calories burned and
-          wishes. It does not get the photos stored in kcalm, your AI keys or your sign-in. Your conversation with
-          Claude, your voice and the photos you send it included, is handled by Anthropic under its own terms; kcalm
-          does not receive it. kcalm keeps what Claude wrote to the diary, a short summary of each consultation that
-          Claude saves, and the list of what it changed. “Disconnect Claude” in the app ends the access at once; what is
-          already written stays in your diary.
+          connector in your own Claude account and confirm it in the Telegram bot. While it is connected, Claude can
+          read your meals with calories and macros, your goals and profile, weight and body readings, calories burned,
+          meal plan and food wishes, and can add, change and delete meals and their photos and change your goals,
+          weight, calories burned and wishes. It does not get the photos stored in kcalm, your AI keys or your
+          sign-in. When you ask Claude to draw a picture of a meal, kcalm sends the description of the food to
+          Cloudflare Workers AI, which draws it. Your conversation with Claude, your voice and the photos you send it
+          included, is handled by Anthropic under its own terms; kcalm does not receive it. kcalm keeps what Claude
+          wrote to the diary, a short summary of each consultation that Claude saves, and the list of what it changed.
+          “Disconnect Claude” in the app ends the access at once; what is already written stays in your diary.
         </p>
 
         <h2>Where data lives</h2>
@@ -225,8 +226,9 @@
           </li>
           <li>
             Delete meals in the app or in the chat with the bot; a meal’s photo is removed from the photo storage with it.
-            A meal deleted in the chat is kept for up to 24 hours so that you can bring it back. Your messages to the bot
-            stay in the Telegram chat until you delete them there.
+            A meal deleted in the chat is kept for up to 24 hours so that you can bring it back, and a photo you or Claude
+            replaced or removed is kept for about a day. Your messages to the bot stay in the Telegram chat until you
+            delete them there.
           </li>
           <li>
             To delete everything kcalm holds about you, write to
@@ -350,14 +352,15 @@
         </p>
         <p>
           «Мой диетолог» подключает к дневнику Claude, ассистента компании Anthropic, и только после того, как вы сами
-          добавили коннектор в своём аккаунте Claude и подтвердили это в боте Telegram. Пока он подключён, Claude может
-          читать приёмы пищи с калориями и БЖУ, цели и профиль, вес и замеры тела, расход калорий, план питания и
-          пожелания к еде, а также добавлять, менять и удалять приёмы пищи, менять цели, вес, расход калорий и
-          пожелания. Фото, которые хранит kcalm, ваши ключи ИИ и данные входа он не получает. Ваш разговор с Claude,
-          включая голос и фото, которые вы ему отправляете, обрабатывает Anthropic на своих условиях; kcalm его не
-          получает. kcalm хранит то, что Claude записал в дневник, короткое резюме каждой консультации, которое
-          сохраняет Claude, и список его изменений. «Отключить Claude» в приложении сразу закрывает доступ; уже
-          записанное остаётся в дневнике.
+          добавили коннектор в своём аккаунте Claude и подтвердили это в боте Telegram. Пока он подключён, Claude
+          может читать приёмы пищи с калориями и БЖУ, цели и профиль, вес и замеры тела, расход калорий, план питания
+          и пожелания к еде, а также добавлять, менять и удалять приёмы пищи и их фото, менять цели, вес, расход
+          калорий и пожелания. Фото, которые хранит kcalm, ваши ключи ИИ и данные входа он не получает. Когда вы
+          просите Claude нарисовать картинку к приёму пищи, kcalm отправляет описание еды в Cloudflare Workers AI, и
+          он её рисует. Ваш разговор с Claude, включая голос и фото, которые вы ему отправляете, обрабатывает
+          Anthropic на своих условиях; kcalm его не получает. kcalm хранит то, что Claude записал в дневник, короткое
+          резюме каждой консультации, которое сохраняет Claude, и список его изменений. «Отключить Claude» в
+          приложении сразу закрывает доступ; уже записанное остаётся в дневнике.
         </p>
 
         <h2>Где лежат данные</h2>
@@ -381,8 +384,8 @@
           </li>
           <li>
             Удалить приёмы пищи в приложении или в чате с ботом; фото удаляется из хранилища вместе с приёмом. Запись,
-            удалённая в чате, хранится ещё до 24 часов, чтобы её можно было вернуть. Сообщения боту остаются в переписке
-            Telegram, пока вы не удалите их там.
+            удалённая в чате, хранится ещё до 24 часов, чтобы её можно было вернуть, а фото, которое вы или Claude
+            заменили или убрали, — около суток. Сообщения боту остаются в переписке Telegram, пока вы не удалите их там.
           </li>
           <li>
             Чтобы удалить всё, что kcalm о вас хранит, напишите на
