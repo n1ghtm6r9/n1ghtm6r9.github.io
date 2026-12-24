@@ -1,1 +1,0 @@
-import{n as e}from"./formAlert-DfUmeeQm.js";function t(t){return e(t).toLocaleLowerCase()}export{t};

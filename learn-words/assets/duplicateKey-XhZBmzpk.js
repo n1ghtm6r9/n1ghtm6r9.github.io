@@ -1,1 +1,0 @@
-import{rt as e}from"./getDb-B2612cLV.js";import{n as t}from"./formAlert-DfUmeeQm.js";import{t as n}from"./withoutPrefix-C45RIpbp.js";function r(r,i=`en`){let a=t(r).toLowerCase();return n(a,e[i].identityPrefix)}export{r as t};
