@@ -1,0 +1,1 @@
+import{pt as e}from"./getDb-BvDnjpAC.js";var t=e(e=>({webApp:null,launch:null,clearLaunch:()=>e({launch:null})}));export{t};

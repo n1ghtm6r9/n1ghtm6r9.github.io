@@ -1,0 +1,1 @@
+function e(e){try{window.localStorage.removeItem(e)}catch{}}var t=864e5,n=t;function r(e,t){return e!=null&&e-t>n}export{t as n,e as r,r as t};

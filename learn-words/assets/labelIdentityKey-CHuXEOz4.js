@@ -1,0 +1,1 @@
+import{n as e}from"./formAlert-BP_9mMMy.js";function t(t){return e(t).toLocaleLowerCase()}export{t};

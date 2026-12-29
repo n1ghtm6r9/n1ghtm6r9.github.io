@@ -1,1 +1,0 @@
-import{B as e}from"./getDb-KzD3nhgc.js";function t(){let t=e.getState();t.setSettingsTab(`account`),t.setSettingsOpen(!0)}export{t};

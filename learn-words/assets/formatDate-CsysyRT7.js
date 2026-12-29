@@ -1,0 +1,1 @@
+import{M as e}from"./index-CHAI9mpZ.js";function t(t,n){return new Date(t).toLocaleDateString(e[n],{dateStyle:`medium`})}export{t};

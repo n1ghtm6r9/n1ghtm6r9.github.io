@@ -1,1 +1,0 @@
-import{n as e}from"./formAlert-DAtPpT2n.js";function t(t,n,r){return{name:e(t),color:n,order:r}}export{t};

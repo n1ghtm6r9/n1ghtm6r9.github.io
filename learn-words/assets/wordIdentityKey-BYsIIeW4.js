@@ -1,0 +1,1 @@
+import{n as e}from"./formAlert-BP_9mMMy.js";import{t}from"./duplicateKey-F2Ho1HAP.js";function n(n,r){return`${t(n.term,r)}\u0000${e(n.translation).toLocaleLowerCase()}`}export{n as t};

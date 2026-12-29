@@ -1,0 +1,1 @@
+import{n as e}from"./formAlert-BP_9mMMy.js";function t(t,n,r){return{name:e(t),color:n,order:r}}export{t};
