@@ -1,1 +1,0 @@
-import{B as e}from"./getDb-DG5ROAOW.js";function t(){let t=e.getState();t.setSettingsTab(`account`),t.setSettingsOpen(!0)}export{t};

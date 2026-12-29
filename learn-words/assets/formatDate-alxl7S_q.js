@@ -1,1 +1,0 @@
-import{M as e}from"./index-DXg-FnD3.js";function t(t,n){return new Date(t).toLocaleDateString(e[n],{dateStyle:`medium`})}export{t};

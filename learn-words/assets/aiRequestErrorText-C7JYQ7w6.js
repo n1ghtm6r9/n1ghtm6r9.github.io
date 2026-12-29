@@ -1,0 +1,1 @@
+import{i as e,t}from"./isConnectionFailure-JU5y5Yjt.js";var n=15e4;function r(n,r){return n instanceof e&&n.status===401?r.signInExpired:t(n)?r.signInUnreachable:r.aiRequestFailed}export{n,r as t};

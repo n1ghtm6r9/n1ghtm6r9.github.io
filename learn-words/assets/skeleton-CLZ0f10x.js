@@ -1,1 +1,0 @@
-import{a as e,rn as t}from"./getDb-DG5ROAOW.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`div`,{"aria-hidden":`true`,"data-slot":`skeleton`,className:e(`animate-pulse rounded-xl bg-muted motion-reduce:animate-none`,t),...r})}export{r as t};

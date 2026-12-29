@@ -1,1 +1,0 @@
-import{i as e,t}from"./isConnectionFailure-Dm-3iRJN.js";function n(n){return n instanceof e||t(n)}export{n as t};

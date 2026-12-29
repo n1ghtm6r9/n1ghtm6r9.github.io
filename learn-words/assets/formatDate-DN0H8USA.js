@@ -1,0 +1,1 @@
+import{P as e}from"./index-CY-3DKXh.js";function t(t,n){return new Date(t).toLocaleDateString(e[n],{dateStyle:`medium`})}export{t};
