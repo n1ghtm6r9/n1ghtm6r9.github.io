@@ -83,7 +83,7 @@
     <main>
       <article lang="en">
         <h1>kcalm privacy policy</h1>
-        <p class="updated">Updated December 24, 2026</p>
+        <p class="updated">Updated December 29, 2026</p>
         <p>
           kcalm is a calorie diary that runs as a Telegram Mini App at
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. This page explains what it stores and
@@ -94,6 +94,7 @@
         <ul>
           <li>Your Telegram account ID, name and username, to sign you in and, if you turn sharing on, to show your diary to others.</li>
           <li>Your diary: meals, calories and nutrients, goals, settings and the meal photos you add.</li>
+          <li>The dishes you save as your own: their names, recipes, ingredients, nutrients, the place they are from and their photos.</li>
           <li>If you use the calorie calculator: your sex, age, height, weight, activity level and weight goal.</li>
           <li>
             Your region and what you ask to be applied to every meal plan (for example, food you never eat), if you turn
@@ -170,7 +171,8 @@
           default, or the service you choose in settings with your own key (Claude by Anthropic, ChatGPT by OpenAI,
           DeepSeek, or another address you enter). That service handles the data under its own terms and may process it
           outside the EU. Any text or voice you send the bot, other than a command, is read as a meal description. When
-          you correct a dish, the saved photo, your note and the previous estimate are sent again.
+          you correct a dish, the saved photo, your note and the previous estimate are sent again. When you describe food in words, the names and
+          ingredients of your own dishes and a list of ready-made dishes that fit go along, so that the model can pick one.
         </p>
         <p>
           When you ask for a meal plan and kcalm cannot work out your wishes on its own, or you ask to change a plan,
@@ -196,9 +198,10 @@
           “My nutritionist” connects Claude, the assistant of Anthropic, to your diary, and only after you add the
           connector in your own Claude account and confirm it in the Telegram bot. While it is connected, Claude can
           read your meals with calories and macros, your goals and profile, weight and body readings, calories burned,
-          meal plan and food wishes, and can add, change and delete meals and their photos and change your goals,
-          weight, calories burned and wishes. It does not get the photos stored in kcalm, your AI keys or your
-          sign-in. When you ask Claude to draw a picture of a meal, kcalm sends the description of the food to
+          meal plan, own dishes and food wishes, and can add, change and delete meals, own dishes and their photos and
+          change your goals, weight, calories burned and wishes. It does not get your AI keys or your sign-in. The cards
+          kcalm shows in the chat load your photos by private links, which pass through Claude and stop working after
+          30 days, when the photo is removed or when you disconnect Claude. When you ask Claude to draw a picture of a meal, kcalm sends the description of the food to
           Cloudflare Workers AI, which draws it. When you ask Claude to put a photo on a meal, kcalm receives that photo,
           or downloads it from the link; the site of the link sees a request from the kcalm server, not from you.
           Cloudflare Images makes the photo smaller. The rest of your conversation with Claude, your voice and other
