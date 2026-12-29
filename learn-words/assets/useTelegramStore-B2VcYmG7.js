@@ -1,0 +1,1 @@
+import{pt as e}from"./getDb-DG5ROAOW.js";var t=e(e=>({webApp:null,launch:null,clearLaunch:()=>e({launch:null})}));export{t};
