@@ -83,7 +83,7 @@
     <main>
       <article lang="en">
         <h1>kcalm privacy policy</h1>
-        <p class="updated">Updated December 29, 2026</p>
+        <p class="updated">Updated December 30, 2026</p>
         <p>
           kcalm is a calorie diary that runs as a Telegram Mini App at
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. This page explains what it stores and
@@ -122,6 +122,11 @@
             servers, one of which is in China.
           </li>
           <li>The friends’ diaries you add, with the names you give them.</li>
+          <li>
+            If you use workouts: your workouts (exercises, sets with weight, reps and times, the estimated calories and
+            the body weight used for the estimate), workout plans with the trainer’s original lines, your own exercises,
+            the equipment of your gym and your workout settings.
+          </li>
           <li>
             The API key of your own AI service, if you add one, stored encrypted, plus its last four characters, the
             service, model and address. “Delete key” in settings erases the key.
@@ -180,6 +185,11 @@
           together with a list of dishes.
         </p>
         <p>
+          When you add a trainer’s plan (pasted text or a photo of the sheet) or ask what a machine on a photo is, that
+          text or photo goes to the same model to be read: the service chosen in settings. kcalm keeps the plan with the
+          trainer’s lines, not the photo.
+        </p>
+        <p>
           When you dictate or send the bot a voice message, the recording goes to Cloudflare Workers AI to be turned into
           text, and kcalm does not keep the recording. The text is treated like typed text: it goes to your AI model and
           is saved with the meal. Outside Telegram, some browsers use their own speech recognition instead, which may
@@ -191,15 +201,16 @@
           Other people see your diary only if you turn on “Let friends view my diary”. Then anyone signed in to kcalm who
           knows or guesses your Telegram ID or username can open it, not only your friends. They see your meals with
           photos, calories burned, your calorie target and macro split, your name and username; they do not see your
-          weight or body readings. You can turn this off at any time; people who added you keep your Telegram ID and the
+          weight or body readings. They see your workouts and planned days only if you also turn on “Show workouts”,
+          which is off by default. You can turn either off at any time; people who added you keep your Telegram ID and the
           name they gave you.
         </p>
         <p>
           “My nutritionist” connects Claude, the assistant of Anthropic, to your diary, and only after you add the
           connector in your own Claude account and confirm it in the Telegram bot. While it is connected, Claude can
           read your meals with calories and macros, your goals and profile, weight and body readings, calories burned,
-          meal plan, own dishes and food wishes, and can add, change and delete meals, own dishes and their photos and
-          change your goals, weight, calories burned and wishes. It does not get your AI keys or your sign-in. The cards
+          meal plan, own dishes, food wishes, workouts and workout plans, and can add, change and delete meals, own dishes
+          and their photos, record and plan workouts and change your goals, weight, calories burned and wishes. It does not get your AI keys or your sign-in. The cards
           kcalm shows in the chat load your photos by private links, which pass through Claude and stop working after
           30 days, when the photo is removed or when you disconnect Claude. When you ask Claude to draw a picture of a meal, kcalm sends the description of the food to
           Cloudflare Workers AI, which draws it. When you ask Claude to put a photo on a meal, kcalm receives that photo,
@@ -249,7 +260,7 @@
 
       <article lang="ru">
         <h1>Политика конфиденциальности kcalm</h1>
-        <p class="updated">Обновлено 29 декабря 2026</p>
+        <p class="updated">Обновлено 30 декабря 2026</p>
         <p>
           kcalm — дневник калорий, Telegram Mini App по адресу
           <a href="https://n1ghtm6r9.github.io/kcalm/">n1ghtm6r9.github.io/kcalm</a>. Здесь написано, что он хранит и
@@ -288,6 +299,11 @@
             он обращается к региональным серверам Xiaomi, один из них — в Китае.
           </li>
           <li>Дневники друзей, которые вы добавили, и имена, которые вы им дали.</li>
+          <li>
+            Если вы пользуетесь тренировками — тренировки (упражнения, подходы с весом, повторами и временем, примерные
+            калории и вес тела, по которому они посчитаны), планы тренировок с исходными строками тренера, свои
+            упражнения, тренажёры вашего зала и настройки тренировок.
+          </li>
           <li>
             Ключ API вашего сервиса ИИ, если вы его добавили, — в зашифрованном виде, а ещё последние четыре его символа,
             сервис, модель и адрес. Кнопка «Удалить ключ» в настройках стирает ключ.
@@ -344,6 +360,11 @@
           же уходят ваши пожелания (в том числе постоянные), даты и текущий рацион вместе со списком блюд.
         </p>
         <p>
+          Когда вы добавляете план тренера (вставленный текст или фото листа) или спрашиваете, что за тренажёр на фото,
+          этот текст или фото уходит той же модели, чтобы его прочитать: сервису, выбранному в настройках. kcalm хранит
+          план со строками тренера, а фото не хранит.
+        </p>
+        <p>
           Когда вы диктуете или отправляете боту голосовое, запись уходит в Cloudflare Workers AI, чтобы превратиться в
           текст; саму запись kcalm не сохраняет. С текстом он поступает как с набранным: отправляет вашей модели ИИ и
           сохраняет вместе с приёмом пищи. Вне Telegram некоторые браузеры распознают речь сами и могут отправлять запись
@@ -355,15 +376,16 @@
           Другие люди видят ваш дневник, только если вы включили «Разрешить просмотр моего дневника». Тогда его может
           открыть любой, кто вошёл в kcalm и знает или угадал ваш Telegram ID или ник, — не только ваши друзья. Они видят
           приёмы пищи с фото, расход калорий, вашу цель по калориям и доли БЖУ, имя и ник; вес и замеры тела не видят.
-          Доступ можно выключить в любой момент; у тех, кто добавил вас в список, останутся ваш Telegram ID и имя,
+          Тренировки и дни по плану они видят, только если вы включили ещё и «Показывать тренировки» (по умолчанию
+          выключено). Оба переключателя можно выключить в любой момент; у тех, кто добавил вас в список, останутся ваш Telegram ID и имя,
           которое они вам дали.
         </p>
         <p>
           «Мой диетолог» подключает к дневнику Claude, ассистента компании Anthropic, и только после того, как вы сами
           добавили коннектор в своём аккаунте Claude и подтвердили это в боте Telegram. Пока он подключён, Claude
           может читать приёмы пищи с калориями и БЖУ, цели и профиль, вес и замеры тела, расход калорий, план питания,
-          свои блюда и пожелания к еде, а также добавлять, менять и удалять приёмы пищи, свои блюда и их фото, менять
-          цели, вес, расход калорий и пожелания. Ваши ключи ИИ и данные входа он не получает. Карточки kcalm в чате
+          свои блюда, пожелания к еде, тренировки и планы тренировок, а также добавлять, менять и удалять приёмы пищи,
+          свои блюда и их фото, записывать и планировать тренировки, менять цели, вес, расход калорий и пожелания. Ваши ключи ИИ и данные входа он не получает. Карточки kcalm в чате
           загружают ваши фото по закрытым ссылкам: они проходят через Claude и перестают работать через 30 дней, при
           удалении фото или при отключении Claude. Когда вы
           просите Claude нарисовать картинку к приёму пищи, kcalm отправляет описание еды в Cloudflare Workers AI, и
