@@ -1,0 +1,1 @@
+import{Ds as e}from"./index-C7PHpFxI.js";var t=e(()=>({asked:!1}));export{t};
