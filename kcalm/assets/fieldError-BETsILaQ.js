@@ -1,1 +1,0 @@
-import{Xc as e,el as t,pc as n}from"./index-CIqLrj2Q.js";var r={name:`chevron-down`,size:24,node:[[`path`,{d:`m6 9 6 6 6-6`,key:`qrunsl`}]]};r.node;var i=n(r),a=t();function o({children:t}){return a.jsx(e.p,{role:`alert`,initial:{opacity:0,y:-4},animate:{opacity:1,y:0},transition:{duration:.2,ease:`easeOut`},className:`text-sm text-destructive`,children:t})}export{i as n,o as t};

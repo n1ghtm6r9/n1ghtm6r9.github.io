@@ -1,0 +1,1 @@
+import{Fs as e}from"./index-CWVLCf6b.js";var t=e(()=>({asked:!1}));export{t};

@@ -1,0 +1,1 @@
+import{y as e}from"./index-CWVLCf6b.js";async function t(t){return(await e(t)).json()}export{t};
